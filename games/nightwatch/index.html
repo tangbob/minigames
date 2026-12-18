@@ -55,9 +55,9 @@
   .lobby-scrim {
     position: absolute; inset: 0;
     background:
-      linear-gradient(90deg, rgba(6, 11, 22, 0.92) 0%, rgba(7, 14, 27, 0.78) 36%, rgba(8, 15, 29, 0.28) 64%, rgba(6, 11, 22, 0.12) 100%),
+      linear-gradient(90deg, rgba(6, 11, 22, 0.84) 0%, rgba(7, 14, 27, 0.56) 30%, rgba(8, 15, 29, 0.14) 56%, rgba(6, 11, 22, 0.04) 100%),
       radial-gradient(circle at 72% 48%, rgba(255, 200, 96, 0.08), transparent 46%),
-      linear-gradient(180deg, rgba(5, 9, 18, 0.55) 0%, transparent 22%, transparent 82%, rgba(5, 9, 18, 0.78) 100%);
+      linear-gradient(180deg, rgba(5, 9, 18, 0.42) 0%, transparent 22%, transparent 82%, rgba(5, 9, 18, 0.68) 100%);
     pointer-events: none;
   }
   #lobbyFx {
@@ -65,28 +65,24 @@
   }
   .lobby-top {
     position: relative; z-index: 3;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: flex-end; gap: 10px;
     padding: 16px 24px 0;
   }
   .brass-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 7px 14px; border-radius: 999px;
-    background: linear-gradient(180deg, rgba(16, 28, 48, 0.88), rgba(9, 17, 31, 0.92));
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 13px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(16, 28, 48, 0.84), rgba(9, 17, 31, 0.88));
     border: 1px solid var(--brass-dim);
-    box-shadow: inset 0 1px 0 rgba(255, 226, 160, 0.2), 0 6px 20px rgba(0, 0, 0, 0.45);
-    font-size: 13px; color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 226, 160, 0.2), 0 6px 20px rgba(0, 0, 0, 0.42);
+    font-size: 13px; font-weight: 700; color: var(--ink);
   }
-  .brass-pill .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: radial-gradient(circle, #fff5c8, #f5b942);
-    box-shadow: 0 0 10px #f5b942;
-  }
-  .lobby-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .lobby-stats { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
   .pill-btn {
-    padding: 7px 14px; border-radius: 999px;
-    background: linear-gradient(180deg, rgba(22, 36, 62, 0.9), rgba(11, 19, 35, 0.92));
+    width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: linear-gradient(180deg, rgba(22, 36, 62, 0.88), rgba(11, 19, 35, 0.92));
     border: 1px solid var(--brass-dim);
-    font-size: 13px; color: var(--gold);
+    font-size: 15px; color: var(--gold);
     transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
   }
   .pill-btn:hover { border-color: var(--brass-bright); box-shadow: 0 0 14px rgba(246, 207, 127, 0.25); transform: translateY(-1px); }
@@ -95,12 +91,12 @@
   .lobby-main {
     position: relative; z-index: 3;
     flex: 1; display: flex; align-items: center;
-    padding: 12px 24px 24px;
+    padding: 12px 28px 28px;
     overflow-y: auto;
   }
   .lobby-panel {
-    width: min(500px, 100%);
-    display: flex; flex-direction: column; gap: 13px;
+    width: min(370px, 100%);
+    display: flex; flex-direction: column; gap: 14px;
   }
   .title-wrap { margin-bottom: 2px; }
   .game-title {
@@ -121,13 +117,16 @@
     background: linear-gradient(90deg, transparent, var(--brass), transparent);
   }
 
+  .lobby-controls-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
   .seg-row {
-    display: inline-flex; padding: 4px; border-radius: 12px; width: fit-content;
-    background: rgba(9, 16, 30, 0.88);
+    display: inline-flex; padding: 3px; border-radius: 11px; width: fit-content;
+    background: rgba(9, 16, 30, 0.84);
     border: 1px solid var(--brass-dim);
   }
   .seg-btn {
-    padding: 7px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 700;
     color: var(--muted); transition: all 0.16s;
   }
   .seg-btn.active {
@@ -135,61 +134,36 @@
     background: linear-gradient(180deg, #ffe7a8, #dda246);
     box-shadow: 0 2px 10px rgba(245, 190, 88, 0.38);
   }
-
-  .sec-label {
-    font-size: 12px; letter-spacing: 0.1em; color: #b8c9e2; margin-bottom: 5px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
   .chapter-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
   }
   .chapter-card {
-    text-align: left; padding: 10px 11px; border-radius: 11px;
-    background: linear-gradient(180deg, rgba(16, 27, 47, 0.88), rgba(9, 16, 30, 0.92));
-    border: 1px solid rgba(168, 190, 222, 0.2);
+    text-align: center; padding: 9px 8px; border-radius: 12px;
+    background: linear-gradient(180deg, rgba(16, 27, 47, 0.8), rgba(9, 16, 30, 0.86));
+    border: 1px solid rgba(168, 190, 222, 0.22);
     transition: all 0.16s;
   }
   .chapter-card:hover:not(.locked) { border-color: var(--brass); transform: translateY(-1px); }
   .chapter-card.active {
     border-color: var(--brass-bright);
-    background: linear-gradient(180deg, rgba(46, 38, 24, 0.92), rgba(20, 24, 38, 0.95));
+    background: linear-gradient(180deg, rgba(46, 38, 24, 0.9), rgba(20, 24, 38, 0.92));
     box-shadow: 0 0 18px rgba(246, 207, 127, 0.24), inset 0 1px 0 rgba(255, 236, 178, 0.35);
   }
-  .chapter-card.locked { opacity: 0.55; cursor: not-allowed; }
-  .ch-idx { font-size: 11px; color: var(--brass-bright); margin-bottom: 3px; }
-  .ch-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .chapter-card.locked { opacity: 0.5; cursor: not-allowed; }
+  .ch-idx { font-family: var(--font-serif); font-size: 11px; letter-spacing: 0.14em; color: var(--brass-bright); margin-bottom: 2px; }
+  .ch-name { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
   .ch-stars { font-size: 12px; letter-spacing: 2px; color: #f8ca62; }
 
-  .diff-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .diff-row { display: inline-flex; padding: 3px; border-radius: 11px; gap: 3px; background: rgba(9, 16, 30, 0.84); border: 1px solid rgba(168, 190, 222, 0.22); }
   .diff-btn {
-    padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
-    background: rgba(11, 20, 36, 0.85);
-    border: 1px solid rgba(168, 190, 222, 0.22);
+    padding: 6px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
     color: var(--muted); transition: all 0.15s;
   }
   .diff-btn.active {
-    color: #fff3d1; border-color: var(--brass-bright);
-    background: linear-gradient(180deg, rgba(64, 48, 22, 0.88), rgba(24, 28, 42, 0.92));
-    box-shadow: 0 0 14px rgba(245, 196, 100, 0.22);
+    color: #fff3d1;
+    background: linear-gradient(180deg, rgba(72, 54, 24, 0.92), rgba(30, 34, 48, 0.95));
+    box-shadow: inset 0 0 0 1px var(--brass-bright);
   }
-
-  .brief-box {
-    padding: 12px 14px; border-radius: 12px;
-    background: linear-gradient(180deg, rgba(13, 24, 42, 0.9), rgba(8, 15, 28, 0.93));
-    border: 1px solid var(--brass-dim);
-    box-shadow: inset 0 1px 0 rgba(255, 232, 175, 0.14);
-  }
-  .brief-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 6px;
-  }
-  .brief-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
-  .tag {
-    font-size: 11px; padding: 2px 8px; border-radius: 6px;
-    background: rgba(92, 225, 198, 0.14); color: #9df3e0; border: 1px solid rgba(92, 225, 198, 0.28);
-  }
-  .tag.warn { background: rgba(244, 130, 168, 0.14); color: #ffb9d0; border-color: rgba(244, 130, 168, 0.3); }
-  .brief-desc { font-size: 12.5px; line-height: 1.55; color: #ccd9ec; }
 
   .cta-row { display: flex; gap: 10px; margin-top: 2px; }
   .btn-primary {
@@ -571,10 +545,13 @@
   <canvas id="lobbyFx"></canvas>
 
   <header class="lobby-top">
-    <div class="brass-pill"><span class="dot"></span>同舟百宝箱 · 圣灯守夜人</div>
     <div class="lobby-stats">
-      <div class="brass-pill">战役星数 <strong id="totalStarsText" style="color:var(--gold)">0/9</strong> · 无尽最高 <strong id="bestEndlessText" style="color:var(--cyan)">0 波</strong></div>
-      <button class="pill-btn" id="lobbyAudioBtn">🔊 音效开</button>
+      <div class="brass-pill" title="战役星数 / 无尽最高波次">
+        <span style="color:var(--gold)">★ <strong id="totalStarsText">0/9</strong></span>
+        <span style="opacity:.35">|</span>
+        <span style="color:var(--cyan)">∞ <strong id="bestEndlessText">0</strong></span>
+      </div>
+      <button class="pill-btn" id="lobbyAudioBtn" title="开关音效" aria-label="开关音效">🔊</button>
     </div>
   </header>
 
@@ -585,33 +562,21 @@
         <div class="game-sub">FIREFLY NIGHTWATCH</div>
       </div>
 
-      <div class="seg-row" role="tablist">
-        <button class="seg-btn active" id="modeCampaignBtn">战役模式</button>
-        <button class="seg-btn" id="modeEndlessBtn">无尽长夜</button>
+      <div class="lobby-controls-row">
+        <div class="seg-row" role="tablist">
+          <button class="seg-btn active" id="modeCampaignBtn">战役</button>
+          <button class="seg-btn" id="modeEndlessBtn">无尽</button>
+        </div>
+        <div class="diff-row" id="diffRow" aria-label="难度"></div>
       </div>
 
       <div id="chapterGroup">
-        <div class="sec-label"><span>选择守夜章节</span><span id="chapterHint" style="color:var(--gold)"></span></div>
         <div class="chapter-grid" id="chapterGrid"></div>
-      </div>
-
-      <div>
-        <div class="sec-label"><span>暗影强度</span></div>
-        <div class="diff-row" id="diffRow"></div>
-      </div>
-
-      <div class="brief-box">
-        <div class="brief-head">
-          <span id="briefTitle">战前简报 · 第一章：暮色林径</span>
-          <span id="briefWaves" style="font-size:12px;color:var(--cyan)">4 波暗影</span>
-        </div>
-        <div class="brief-tags" id="briefTags"></div>
-        <p class="brief-desc" id="briefDesc"></p>
       </div>
 
       <div class="cta-row">
         <button class="btn-primary" id="startBtn">开始守夜</button>
-        <button class="btn-secondary" id="openCodexBtn">图鉴与指南</button>
+        <button class="btn-secondary" id="openCodexBtn" style="flex:0.65">图鉴</button>
       </div>
     </div>
   </main>
@@ -636,16 +601,16 @@
     <div class="hud-center">
       <div class="hud-chapter" id="hudModeTitle">暮色林径</div>
       <div class="hud-wave-row">
-        <span id="hudWave">波次 1/4</span>
+        <span id="hudWave">1/4</span>
         <div class="wave-bar"><i id="hudWaveFill"></i></div>
       </div>
     </div>
 
     <div class="hud-group">
-      <button class="hud-circle" id="speedBtn" title="切换倍速">1x<span>倍速</span></button>
-      <button class="hud-circle" id="pauseBtn" title="暂停/继续">⏸<span>暂停</span></button>
-      <button class="hud-circle" id="battleAudioBtn" title="开关音效">🔊<span>静音</span></button>
-      <button class="hud-circle" id="backLobbyBtn" title="返回大厅">↩<span>返回</span></button>
+      <button class="hud-circle" id="speedBtn" title="切换倍速" aria-label="切换倍速">1x</button>
+      <button class="hud-circle" id="pauseBtn" title="暂停/继续" aria-label="暂停/继续">⏸</button>
+      <button class="hud-circle" id="battleAudioBtn" title="开关音效" aria-label="开关音效">🔊</button>
+      <button class="hud-circle" id="backLobbyBtn" title="返回大厅" aria-label="返回大厅">↩</button>
     </div>
   </header>
 
@@ -661,7 +626,6 @@
         <button class="tp-btn sell" id="tpSellBtn">拆除 +30</button>
       </div>
     </div>
-    <div class="tip-pill" id="tipPill">点亮青石基座建塔 · 移动光束照出雾灵并吸取萤光 · Space 释放圣灯脉冲</div>
   </div>
 
   <div class="dock-wrap">
@@ -679,7 +643,7 @@
 <div class="modal-mask hidden" id="sheet">
   <div class="modal-box">
     <div class="modal-head">
-      <h2 class="modal-title">守夜图鉴与指南</h2>
+      <h2 class="modal-title">守夜图鉴</h2>
       <button class="close-btn" id="closeCodexBtn" aria-label="关闭">×</button>
     </div>
     <div class="modal-tabs">
@@ -1339,29 +1303,30 @@
 
   function updateAudioBtns() {
     const muted = saveState.mute;
-    document.getElementById("lobbyAudioBtn").textContent = muted ? "🔇 音效关" : "🔊 音效开";
-    document.getElementById("battleAudioBtn").innerHTML = muted ? "🔇<span>静音</span>" : "🔊<span>静音</span>";
+    document.getElementById("lobbyAudioBtn").textContent = muted ? "🔇" : "🔊";
+    document.getElementById("battleAudioBtn").textContent = muted ? "🔇" : "🔊";
   }
 
   function renderLobby() {
     const totalStars = (saveState.stars[0] || 0) + (saveState.stars[1] || 0) + (saveState.stars[2] || 0);
     document.getElementById("totalStarsText").textContent = `${totalStars}/9`;
-    document.getElementById("bestEndlessText").textContent = `${saveState.bestEndlessWave} 波`;
+    document.getElementById("bestEndlessText").textContent = `${saveState.bestEndlessWave}`;
     updateAudioBtns();
 
     document.getElementById("modeCampaignBtn").classList.toggle("active", selectedMode === "campaign");
     document.getElementById("modeEndlessBtn").classList.toggle("active", selectedMode === "endless");
     document.getElementById("chapterGroup").style.display = selectedMode === "campaign" ? "block" : "none";
 
+    const romans = ["I", "II", "III"];
     const grid = document.getElementById("chapterGrid");
     grid.innerHTML = "";
-    CHAPTERS.forEach(ch => {
+    CHAPTERS.forEach((ch, idx) => {
       const unlocked = ch.id <= saveState.unlocked;
       const stars = saveState.stars[ch.id - 1] || 0;
       const btn = document.createElement("button");
       btn.className = `chapter-card ${selectedChapterId === ch.id ? "active" : ""} ${unlocked ? "" : "locked"}`;
       btn.innerHTML = `
-        <div class="ch-idx">第 ${ch.id} 章 ${unlocked ? "" : "🔒"}</div>
+        <div class="ch-idx">${romans[idx] || ch.id}${unlocked ? "" : " 🔒"}</div>
         <div class="ch-name">${ch.name}</div>
         <div class="ch-stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
       `;
@@ -1372,29 +1337,17 @@
       grid.appendChild(btn);
     });
 
+    const dIcons = { easy: "☾", normal: "✦", hard: "☀" };
     const dRow = document.getElementById("diffRow");
     dRow.innerHTML = "";
     DIFFICULTIES.forEach(d => {
       const btn = document.createElement("button");
       btn.className = `diff-btn ${selectedDiffId === d.id ? "active" : ""}`;
-      btn.textContent = `${d.name} (${d.mult}x)`;
+      btn.title = `${d.name} (${d.mult}x)`;
+      btn.textContent = `${dIcons[d.id] || ""} ${d.name}`;
       btn.onclick = () => { sfx.click(); selectedDiffId = d.id; renderLobby(); };
       dRow.appendChild(btn);
     });
-
-    const diff = DIFFICULTIES.find(d => d.id === selectedDiffId) || DIFFICULTIES[1];
-    if (selectedMode === "campaign") {
-      const ch = CHAPTERS.find(c => c.id === selectedChapterId) || CHAPTERS[0];
-      document.getElementById("briefTitle").textContent = `战前简报 · ${ch.subtitle}`;
-      document.getElementById("briefWaves").textContent = `${ch.waves.length} 波暗影`;
-      document.getElementById("briefTags").innerHTML = ch.tags.map((t, i) => `<span class="tag ${i===1?"warn":""}">${t}</span>`).join("") + `<span class="tag">强度：${diff.name}</span>`;
-      document.getElementById("briefDesc").textContent = ch.desc;
-    } else {
-      document.getElementById("briefTitle").textContent = "战前简报 · 无尽长夜";
-      document.getElementById("briefWaves").textContent = `历史最高 ${saveState.bestEndlessWave} 波`;
-      document.getElementById("briefTags").innerHTML = `<span class="tag">四路全开</span><span class="tag warn">每 3 波出现古林影王</span><span class="tag">强度：${diff.name}</span>`;
-      document.getElementById("briefDesc").textContent = "永夜永不终结。每波结束后从三枚守夜遗物中叠加流派祝福，考验你的防塔升级与圣灯脉冲节奏。";
-    }
   }
 
   /* ==================== 7. CODEX MODAL ==================== */
@@ -1678,7 +1631,6 @@
     spawnParticles(pedestal.x, pedestal.y - 16, u.color, 18, 120);
     battle.rings.push({ x: pedestal.x, y: pedestal.y, r: 16, maxR: 88, color: u.color, life: 0.42, maxLife: 0.42 });
     addFloater(pedestal.x, pedestal.y - 54, `建造 ${u.name}`, u.color);
-    document.getElementById("tipPill").style.opacity = "0";
     renderCardDock();
     updateHud();
     return true;
@@ -1847,9 +1799,8 @@
 
     document.getElementById("resStars").textContent = victory ? "★".repeat(stars) + "☆".repeat(3 - stars) : "☆☆☆";
     document.getElementById("resBanner").textContent = victory ? "守夜胜利" : "灯火熄灭";
-    document.getElementById("resDesc").textContent = victory
-      ? `黎明破晓，你成功守住了「${battle.chapter.name}」的圣灯！`
-      : (battle.mode === "endless" ? `你在无尽长夜坚持到了第 ${battle.wave} 波，已刷新守夜纪录。` : "暗影吞没了圣灯。调整防塔布局或及时用提灯光束破雾后再试一次！");
+    document.getElementById("resDesc").textContent = "";
+    document.getElementById("resDesc").style.display = "none";
     document.getElementById("resWave").textContent = battle.mode === "endless" ? `第 ${battle.wave} 波` : `${battle.wave}/${battle.totalWaves}`;
     document.getElementById("resKills").textContent = `${battle.kills}`;
     document.getElementById("resHp").textContent = `${hpPct}%`;
@@ -2569,7 +2520,7 @@
   function updateHud() {
     if (!battle) return;
     document.getElementById("hudModeTitle").textContent = battle.mode === "endless" ? "无尽长夜" : battle.chapter.name;
-    document.getElementById("hudWave").textContent = battle.mode === "endless" ? `第 ${battle.wave} 波` : `波次 ${battle.wave}/${battle.totalWaves}`;
+    document.getElementById("hudWave").textContent = battle.mode === "endless" ? `∞ ${battle.wave}` : `${battle.wave}/${battle.totalWaves}`;
     const wPct = battle.mode === "endless" ? 100 : Math.min(100, Math.round((battle.wave / battle.totalWaves) * 100));
     document.getElementById("hudWaveFill").style.width = `${wPct}%`;
 
@@ -2690,7 +2641,7 @@
     sfx.click();
     battle.speed = battle.speed === 1 ? 2 : 1;
     const btn = document.getElementById("speedBtn");
-    btn.innerHTML = `${battle.speed}x<span>倍速</span>`;
+    btn.textContent = `${battle.speed}x`;
     btn.classList.toggle("active", battle.speed === 2);
   };
   document.getElementById("pauseBtn").onclick = () => {
@@ -2698,7 +2649,7 @@
     sfx.click();
     battle.paused = !battle.paused;
     const btn = document.getElementById("pauseBtn");
-    btn.innerHTML = battle.paused ? `▶<span>继续</span>` : `⏸<span>暂停</span>`;
+    btn.textContent = battle.paused ? "▶" : "⏸";
     btn.classList.toggle("active", battle.paused);
   };
   document.getElementById("backLobbyBtn").onclick = () => {
