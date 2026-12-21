@@ -51,17 +51,10 @@ $node = if ($nodeCmd) { $nodeCmd.Source } else { "C:\Program Files\nodejs\node.e
 $serve = Join-Path $Root "tools\serve-web.mjs"
 if (-not (Test-Path -LiteralPath $serve)) { Say "缺 $serve"; exit 2 }
 
-# 无窗口 + 脱离调用方 job: 经 WMI 创建进程, 再套 run_hidden.vbs 的 windowStyle=0, 一个窗都不弹。
-# 🔴 vbs 把 -nowait 之后的参数用空格拼回一条命令, 路径里不能有空格 → node 与脚本都走 8.3 短路径。
-$fso = New-Object -ComObject Scripting.FileSystemObject
-$nodeExe = if ($node -match '\.exe$' -and (Test-Path -LiteralPath $node)) {
-  try { $fso.GetFile($node).ShortPath } catch { $node }
-} else { "C:\PROGRA~1\nodejs\node.exe" }
-$serveShort = try { $fso.GetFile($serve).ShortPath } catch { $serve }
-$vbs = Join-Path $Root "server\run_hidden.vbs"
-$vbsShort = try { $fso.GetFile($vbs).ShortPath } catch { $vbs }
-$inner = $nodeExe + ' ' + $serveShort
-$wmiCmd = if (Test-Path -LiteralPath $vbs) { 'wscript.exe //B "' + $vbsShort + '" -nowait ' + $inner } else { $inner }
+# 无窗口 + 脱离调用方 job: 经 WMI 创建进程, 再套 GUI 子系统启动器 run_hidden.exe (CREATE_NO_WINDOW + SW_HIDE), 一个窗都不弹。
+$launcher = Join-Path $Root "server\run_hidden.exe"
+$inner = '"' + $node + '" "' + $serve + '"'
+$wmiCmd = if (Test-Path -LiteralPath $launcher) { '"' + $launcher + '" -nowait ' + $inner } else { $inner }
 try {
   $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $wmiCmd } -ErrorAction Stop
   if ($r.ReturnValue -ne 0) { Say "WMI 拉起失败 ReturnValue=$($r.ReturnValue)"; exit 3 }
