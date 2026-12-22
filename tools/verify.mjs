@@ -1,6 +1,7 @@
 // 提交闸门: 构建 → 起一个临时现发实例 → 逐个探活门户/清单/每个游戏/图标/PWA → 退出。
 // 用法: npm run verify
 // 只用 node 内置能力（不依赖浏览器），CI 和本机都能跑；真机/浏览器的手动验收见 docs/发布与更新规范.md。
+import { once } from "node:events";
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -15,7 +16,7 @@ function fail(name, why) { results.push({ name, pass: false }); console.error(` 
 
 function run(cmd, args, opts = {}) {
   return new Promise((resolve) => {
-    const p = spawn(cmd, args, { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], ...opts });
+    const p = spawn(cmd, args, { cwd: ROOT, windowsHide: true, stdio: ["ignore", "pipe", "pipe"], ...opts });
     let out = "";
     p.stdout.on("data", (d) => (out += d));
     p.stderr.on("data", (d) => (out += d));
@@ -47,23 +48,16 @@ async function main() {
   ok("games-index.json", `${index.games.length} 个游戏`);
 
   console.log("[2/3] 起临时现发实例");
-  const server = spawn(process.execPath, [join(ROOT, "tools", "serve-web.mjs")], {
-    cwd: ROOT, env: { ...process.env, MINIGAMES_SERVE_PORT: String(PORT) }, stdio: "ignore",
-  });
-  const deadline = Date.now() + 10000;
-  let up = false;
-  while (Date.now() < deadline) {
-    try {
-      const r = await fetch(BASE + "/health");
-      if (r.ok) { up = true; break; }
-    } catch { /* 还没起 */ }
-    await new Promise((r) => setTimeout(r, 250));
-  }
-  if (!up) { server.kill(); throw new Error(`临时实例 ${PORT} 起不来`); }
-  ok("serve-web 启动", `:${PORT}`);
-
-  console.log("[3/3] 探活");
+  // 在当前进程托管临时实例，端口冲突直接报错，结束时只关闭本次监听。
+  process.env.MINIGAMES_SERVE_PORT = String(PORT);
+  const { webServer: server } = await import("./serve-web.mjs");
   try {
+    if (!server.listening) await once(server, "listening");
+    const health = await fetch(BASE + "/health", { signal: AbortSignal.timeout(10000) });
+    if (!health.ok || (await health.json()).web !== version) throw new Error("现发版本与构建不符");
+    ok("serve-web 启动", `:${PORT}`);
+
+    console.log("[3/3] 探活");
     const home = await head("/");
     home.status === 200 ? ok("门户 /") : fail("门户 /", `HTTP ${home.status}`);
     if (home.cache !== "no-cache") fail("门户缓存头", home.cache);
@@ -88,7 +82,7 @@ async function main() {
       fail("首页资源引用", "首页里找不到 /assets/*.js");
     }
   } finally {
-    server.kill();
+    await new Promise((resolve) => server.close(resolve));
   }
 
   const bad = results.filter((r) => !r.pass);

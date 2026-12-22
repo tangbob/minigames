@@ -43,7 +43,7 @@ function send(res, code, body, type = "text/plain; charset=utf-8") {
   res.end(body);
 }
 
-createServer(async (req, res) => {
+export const webServer = createServer(async (req, res) => {
   // 单条请求出错不能带走整个服务（Node 24 的未处理拒绝是致命的）。
   try {
     await handle(req, res);

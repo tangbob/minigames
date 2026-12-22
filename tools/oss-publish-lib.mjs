@@ -22,7 +22,7 @@ function loadEnv(p) {
 function userEnv(name) {
   if (process.platform !== "win32") return "";
   try {
-    const out = execSync(`reg query "HKCU\\Environment" /v ${name}`, { encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] });
+    const out = execSync(`reg query "HKCU\\Environment" /v ${name}`, { encoding: "utf-8", windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
     const m = out.match(new RegExp(name + "\\s+REG_\\w+\\s+(.+)"));
     return m ? m[1].trim() : "";
   } catch { return ""; }
